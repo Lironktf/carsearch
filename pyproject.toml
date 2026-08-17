@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carsearch"
+version = "0.1.0"
+description = "Canadian used-car search, monitoring, historical-data and analysis platform with MCP + CLI"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.5",
+  "sqlalchemy>=2.0",
+  "typer>=0.12",
+  "rich>=13",
+  "structlog>=24",
+  "python-dotenv>=1.0",
+  "mcp>=1.0",
+  "apscheduler>=3.10,<4",
+  "pillow>=10",
+  "imagehash>=4.3",
+  "beautifulsoup4>=4.12",
+  "lxml>=5",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+carsearch = "carsearch.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+carsearch = ["config/*.json", "geo/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,232 @@
+name,province,lat,lon
+Toronto,ON,43.6532,-79.3832
+Mississauga,ON,43.5890,-79.6441
+Brampton,ON,43.7315,-79.7624
+Vaughan,ON,43.8361,-79.4983
+Markham,ON,43.8561,-79.3370
+Richmond Hill,ON,43.8828,-79.4403
+Oakville,ON,43.4675,-79.6877
+Burlington,ON,43.3255,-79.7990
+Hamilton,ON,43.2557,-79.8711
+Milton,ON,43.5183,-79.8774
+Pickering,ON,43.8384,-79.0868
+Ajax,ON,43.8509,-79.0204
+Whitby,ON,43.8975,-78.9429
+Oshawa,ON,43.8971,-78.8658
+Newmarket,ON,44.0592,-79.4613
+Aurora,ON,44.0065,-79.4504
+Barrie,ON,44.3894,-79.6903
+Orillia,ON,44.6082,-79.4197
+Guelph,ON,43.5448,-80.2482
+Kitchener,ON,43.4516,-80.4925
+Waterloo,ON,43.4643,-80.5204
+Cambridge,ON,43.3616,-80.3144
+London,ON,42.9849,-81.2453
+Windsor,ON,42.3149,-83.0364
+Sarnia,ON,42.9745,-82.4066
+Chatham,ON,42.4048,-82.1910
+St. Catharines,ON,43.1594,-79.2469
+Niagara Falls,ON,43.0896,-79.0849
+Welland,ON,42.9922,-79.2482
+Brantford,ON,43.1394,-80.2644
+Woodstock,ON,43.1304,-80.7467
+Stratford,ON,43.3701,-80.9822
+Simcoe,ON,42.8370,-80.3050
+Owen Sound,ON,44.5690,-80.9406
+Collingwood,ON,44.5008,-80.2169
+Peterborough,ON,44.3091,-78.3197
+Lindsay,ON,44.3548,-78.7414
+Cobourg,ON,43.9593,-78.1677
+Belleville,ON,44.1628,-77.3832
+Kingston,ON,44.2312,-76.4860
+Brockville,ON,44.5895,-75.6843
+Cornwall,ON,45.0212,-74.7307
+Ottawa,ON,45.4215,-75.6972
+Kanata,ON,45.3088,-75.8983
+Orleans,ON,45.4765,-75.5171
+Nepean,ON,45.3500,-75.7300
+Gatineau,QC,45.4765,-75.7013
+Pembroke,ON,45.8267,-77.1110
+Sudbury,ON,46.4917,-80.9930
+North Bay,ON,46.3091,-79.4608
+Sault Ste. Marie,ON,46.5136,-84.3358
+Timmins,ON,48.4758,-81.3305
+Thunder Bay,ON,48.3809,-89.2477
+Kenora,ON,49.7670,-94.4894
+Huntsville,ON,45.3267,-79.2160
+Bracebridge,ON,45.0384,-79.3079
+Parry Sound,ON,45.3475,-80.0353
+Georgetown,ON,43.6499,-79.9165
+Bolton,ON,43.8770,-79.7358
+Caledon,ON,43.8554,-79.8663
+Orangeville,ON,43.9199,-80.0943
+Innisfil,ON,44.3001,-79.6109
+Bradford,ON,44.1145,-79.5610
+Stouffville,ON,43.9707,-79.2440
+Uxbridge,ON,44.1091,-79.1210
+Keswick,ON,44.2400,-79.4600
+Etobicoke,ON,43.6205,-79.5132
+Scarborough,ON,43.7764,-79.2318
+North York,ON,43.7615,-79.4111
+Thornhill,ON,43.8161,-79.4243
+Concord,ON,43.8000,-79.4800
+Woodbridge,ON,43.7754,-79.5992
+Maple,ON,43.8560,-79.5080
+Ancaster,ON,43.2181,-79.9870
+Stoney Creek,ON,43.2170,-79.7580
+Grimsby,ON,43.2000,-79.5600
+Fort Erie,ON,42.9040,-78.9350
+Leamington,ON,42.0530,-82.5990
+Tillsonburg,ON,42.8630,-80.7250
+St. Thomas,ON,42.7780,-81.1830
+Strathroy,ON,42.9560,-81.6220
+Goderich,ON,43.7430,-81.7130
+Kincardine,ON,44.1750,-81.6360
+Midland,ON,44.7500,-79.8850
+Wasaga Beach,ON,44.5210,-80.0170
+Trenton,ON,44.1010,-77.5780
+Napanee,ON,44.2500,-76.9500
+Smiths Falls,ON,44.9040,-76.0210
+Carleton Place,ON,45.1420,-76.1440
+Arnprior,ON,45.4340,-76.3550
+Petawawa,ON,45.8940,-77.2830
+Hawkesbury,ON,45.6070,-74.6080
+Rockland,ON,45.5450,-75.2900
+Montreal,QC,45.5019,-73.5674
+Laval,QC,45.6066,-73.7124
+Longueuil,QC,45.5312,-73.5181
+Brossard,QC,45.4584,-73.4657
+Terrebonne,QC,45.7000,-73.6470
+Repentigny,QC,45.7422,-73.4501
+Saint-Jerome,QC,45.7809,-74.0036
+Mirabel,QC,45.6500,-74.0800
+Saint-Eustache,QC,45.5650,-73.9050
+Blainville,QC,45.6690,-73.8810
+Boisbriand,QC,45.6100,-73.8360
+Saint-Hubert,QC,45.4930,-73.4160
+Saint-Jean-sur-Richelieu,QC,45.3071,-73.2626
+Granby,QC,45.4000,-72.7333
+Saint-Hyacinthe,QC,45.6300,-72.9500
+Drummondville,QC,45.8833,-72.4833
+Sherbrooke,QC,45.4042,-71.8929
+Magog,QC,45.2660,-72.1500
+Trois-Rivieres,QC,46.3432,-72.5477
+Shawinigan,QC,46.5670,-72.7470
+Victoriaville,QC,46.0500,-71.9660
+Quebec City,QC,46.8139,-71.2080
+Quebec,QC,46.8139,-71.2080
+Levis,QC,46.8033,-71.1779
+Saint-Georges,QC,46.1170,-70.6670
+Rimouski,QC,48.4489,-68.5236
+Riviere-du-Loup,QC,47.8300,-69.5330
+Chicoutimi,QC,48.4280,-71.0680
+Saguenay,QC,48.4280,-71.0680
+Alma,QC,48.5500,-71.6500
+Rouyn-Noranda,QC,48.2360,-79.0230
+Val-d'Or,QC,48.0970,-77.7970
+Baie-Comeau,QC,49.2170,-68.1500
+Sept-Iles,QC,50.2000,-66.3830
+Vaudreuil-Dorion,QC,45.4000,-74.0330
+Chateauguay,QC,45.3800,-73.7500
+Salaberry-de-Valleyfield,QC,45.2500,-74.1300
+Sorel-Tracy,QC,46.0400,-73.1130
+Joliette,QC,46.0230,-73.4390
+Saint-Esprit,QC,45.9000,-73.6600
+Mascouche,QC,45.7500,-73.6000
+Sainte-Therese,QC,45.6390,-73.8280
+Halifax,NS,44.6488,-63.5752
+Dartmouth,NS,44.6710,-63.5772
+Bedford,NS,44.7280,-63.6600
+Truro,NS,45.3650,-63.2810
+New Glasgow,NS,45.5920,-62.6490
+Sydney,NS,46.1368,-60.1942
+Kentville,NS,45.0770,-64.4960
+Bridgewater,NS,44.3780,-64.5190
+Yarmouth,NS,43.8370,-66.1170
+Amherst,NS,45.8330,-64.2000
+Moncton,NB,46.0878,-64.7782
+Dieppe,NB,46.0990,-64.6870
+Saint John,NB,45.2733,-66.0633
+Fredericton,NB,45.9636,-66.6431
+Miramichi,NB,47.0290,-65.5010
+Bathurst,NB,47.6180,-65.6510
+Edmundston,NB,47.3730,-68.3250
+Charlottetown,PE,46.2382,-63.1311
+Summerside,PE,46.3950,-63.7900
+St. John's,NL,47.5615,-52.7126
+Mount Pearl,NL,47.5190,-52.8060
+Corner Brook,NL,48.9500,-57.9520
+Gander,NL,48.9560,-54.6090
+Grand Falls-Windsor,NL,48.9330,-55.6500
+Winnipeg,MB,49.8951,-97.1384
+Brandon,MB,49.8483,-99.9501
+Steinbach,MB,49.5260,-96.6840
+Thompson,MB,55.7430,-97.8550
+Portage la Prairie,MB,49.9730,-98.2920
+Regina,SK,50.4452,-104.6189
+Saskatoon,SK,52.1332,-106.6700
+Moose Jaw,SK,50.3930,-105.5510
+Prince Albert,SK,53.2030,-105.7530
+Swift Current,SK,50.2850,-107.7970
+Yorkton,SK,51.2140,-102.4620
+North Battleford,SK,52.7580,-108.2860
+Lloydminster,AB,53.2780,-110.0050
+Calgary,AB,51.0447,-114.0719
+Airdrie,AB,51.2917,-114.0144
+Cochrane,AB,51.1890,-114.4680
+Okotoks,AB,50.7250,-113.9750
+Edmonton,AB,53.5461,-113.4938
+St. Albert,AB,53.6300,-113.6250
+Sherwood Park,AB,53.5410,-113.2960
+Spruce Grove,AB,53.5450,-113.9110
+Leduc,AB,53.2650,-113.5520
+Fort Saskatchewan,AB,53.7130,-113.2130
+Red Deer,AB,52.2681,-113.8112
+Lethbridge,AB,49.6956,-112.8451
+Medicine Hat,AB,50.0405,-110.6764
+Grande Prairie,AB,55.1707,-118.7947
+Fort McMurray,AB,56.7264,-111.3803
+Camrose,AB,53.0170,-112.8330
+Lacombe,AB,52.4680,-113.7370
+Canmore,AB,51.0890,-115.3590
+Vancouver,BC,49.2827,-123.1207
+Burnaby,BC,49.2488,-122.9805
+Surrey,BC,49.1913,-122.8490
+Richmond,BC,49.1666,-123.1336
+Coquitlam,BC,49.2838,-122.7932
+Port Coquitlam,BC,49.2620,-122.7810
+New Westminster,BC,49.2057,-122.9110
+North Vancouver,BC,49.3200,-123.0724
+West Vancouver,BC,49.3270,-123.1600
+Delta,BC,49.0847,-123.0587
+Langley,BC,49.1044,-122.6604
+Maple Ridge,BC,49.2193,-122.5984
+Abbotsford,BC,49.0504,-122.3045
+Chilliwack,BC,49.1579,-121.9515
+Mission,BC,49.1330,-122.3100
+Squamish,BC,49.7016,-123.1558
+Whistler,BC,50.1163,-122.9574
+Victoria,BC,48.4284,-123.3656
+Saanich,BC,48.4840,-123.3810
+Langford,BC,48.4470,-123.5050
+Sooke,BC,48.3740,-123.7260
+Nanaimo,BC,49.1659,-123.9401
+Duncan,BC,48.7787,-123.7079
+Courtenay,BC,49.6877,-124.9994
+Campbell River,BC,50.0244,-125.2475
+Kelowna,BC,49.8880,-119.4960
+West Kelowna,BC,49.8625,-119.5833
+Vernon,BC,50.2671,-119.2720
+Penticton,BC,49.4991,-119.5937
+Kamloops,BC,50.6745,-120.3273
+Salmon Arm,BC,50.7000,-119.2830
+Prince George,BC,53.9171,-122.7497
+Cranbrook,BC,49.5120,-115.7690
+Nelson,BC,49.4928,-117.2948
+Trail,BC,49.0966,-117.7117
+Fort St. John,BC,56.2524,-120.8476
+Terrace,BC,54.5182,-128.6032
+Prince Rupert,BC,54.3150,-130.3208
+Whitehorse,YT,60.7212,-135.0568
+Yellowknife,NT,62.4540,-114.3718
+Iqaluit,NU,63.7467,-68.5170

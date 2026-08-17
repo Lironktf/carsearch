@@ -1,0 +1,922 @@
+{
+ "_doc": "Regex rules for description-signal extraction. Each rule: flag, category (mechanical|body|title|history|condition|positive|modification|usage), severity (info|low|medium|high|critical), patterns (case-insensitive regexes, matched against the cleaned description), negations (regexes that, if found within ~40 chars before the match, flip the interpretation, e.g. 'no rust'). Keyword hits are evidence, not verdicts: results always include the matched snippet.",
+ "negation_window": 45,
+ "generic_negations": [
+  "\\bno\\b",
+  "\\bnot\\b",
+  "\\bnever\\b",
+  "\\bwithout\\b",
+  "\\bzero\\b",
+  "\\bfree of\\b",
+  "\\bfree from\\b",
+  "\\bdoesn'?t have\\b",
+  "\\bdon'?t have\\b",
+  "\\bhas no\\b",
+  "\\bnothing\\b",
+  "\\baucun[e]?\\b",
+  "\\bpas de\\b",
+  "\\bsans\\b",
+  "\\bjamais\\b",
+  "\\bfixed\\b",
+  "\\breplaced\\b",
+  "\\brepaired\\b",
+  "\\bnew\\b",
+  "\\brebuilt\\b",
+  "\\bresolved\\b",
+  "\\bdone\\b",
+  "\\bcompleted\\b",
+  "\\bpassed\\b",
+  "\\bnever had\\b",
+  "\\bno signs? of\\b"
+ ],
+ "rules": [
+  {
+   "flag": "oil_leak",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "oil leak",
+    "leaks? oil",
+    "leaking oil",
+    "oil (pan|filter housing|cooler|gasket).{0,20}leak",
+    "valve cover.{0,20}leak",
+    "fuite d'huile",
+    "burns? oil",
+    "oil consumption",
+    "consumes oil"
+   ]
+  },
+  {
+   "flag": "coolant_leak",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "coolant leak",
+    "leaks? coolant",
+    "antifreeze leak",
+    "radiator leak",
+    "water pump.{0,20}(leak|fail|going|bad|needs)",
+    "expansion tank.{0,20}(leak|crack)",
+    "fuite (de )?liquide de refroidissement",
+    "loses? coolant"
+   ]
+  },
+  {
+   "flag": "head_gasket",
+   "category": "mechanical",
+   "severity": "high",
+   "patterns": [
+    "head ?gasket",
+    "blown head",
+    "joint de culasse",
+    "hg (issue|problem|failure|job)",
+    "milky oil",
+    "white smoke"
+   ]
+  },
+  {
+   "flag": "transmission_issue",
+   "category": "mechanical",
+   "severity": "high",
+   "patterns": [
+    "transmission (issue|problem|slip|slipping|fault|noise|going|failing|needs|light|error|shudder|jerk|hard shift|won'?t shift|not shift)",
+    "trans (issue|problem|slip|slipping|failing|needs)",
+    "slips? (in|out of|between) gear",
+    "grind(s|ing)? (into|going into) (gear|second|third|first|reverse)",
+    "gearbox (issue|problem|noise|whine)",
+    "probl[eè]me de transmission",
+    "clutch (slip|slipping|is going|going|needs|worn|shudder)",
+    "needs (a )?(new )?clutch",
+    "clutch (job|replacement) needed",
+    "torque converter",
+    "hesitat(es|ion) (when|on) shift"
+   ]
+  },
+  {
+   "flag": "transfer_case",
+   "category": "mechanical",
+   "severity": "high",
+   "patterns": [
+    "transfer case",
+    "xdrive (issue|problem|light|fault|actuator)",
+    "4x4 (not|doesn'?t) (work|engage)",
+    "awd (light|fault|not working|issue|warning)",
+    "boîte de transfert"
+   ]
+  },
+  {
+   "flag": "misfire",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "misfir(e|es|ing)",
+    "rough idle",
+    "idles? rough",
+    "cylinder \\d (misfire|dead|low compression)",
+    "low compression",
+    "rat[ée]s? d'allumage",
+    "stutter(s|ing)? (at|on|under)"
+   ]
+  },
+  {
+   "flag": "check_engine_light",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "check engine",
+    "engine light",
+    "\\bcel\\b",
+    "\\bmil\\b (is )?on",
+    "code[s]? (p0|p1|p2|p3)\\d{3}",
+    "\\bp0\\d{3}\\b",
+    "obd (code|fault)",
+    "voyant (moteur|check engine)",
+    "service engine soon",
+    "warning light"
+   ]
+  },
+  {
+   "flag": "rust",
+   "category": "body",
+   "severity": "medium",
+   "patterns": [
+    "\\brust(y|ed|ing)?\\b",
+    "corrosion",
+    "rouille",
+    "surface rust",
+    "rust spots?",
+    "rust bubbl",
+    "bubbling paint",
+    "some rot",
+    "\\brot\\b",
+    "rotted",
+    "rotting"
+   ]
+  },
+  {
+   "flag": "frame_rust",
+   "category": "body",
+   "severity": "critical",
+   "patterns": [
+    "frame (rust|rot|is rusted|damage|damaged|bent|cracked)",
+    "rust(ed|y)? (through )?(the )?frame",
+    "rocker(s| panel)?.{0,15}(rust|rot|rotted|gone|soft|holes?)",
+    "subframe (rust|rot|cracked|crack|mount)",
+    "floor ?(pan|board)s?.{0,15}(rust|rot|hole|soft)",
+    "structural rust",
+    "rust (through|thru)",
+    "rust holes?",
+    "chassis (rust|rot)",
+    "unibody (rust|damage)",
+    "châssis (rouill|perc)"
+   ]
+  },
+  {
+   "flag": "rocker_rust",
+   "category": "body",
+   "severity": "high",
+   "patterns": [
+    "rocker(s| panels?)?",
+    "bas de caisse",
+    "sill(s)?( panel)? (rust|rot)",
+    "dog ?legs?"
+   ]
+  },
+  {
+   "flag": "quarter_panel_rust",
+   "category": "body",
+   "severity": "medium",
+   "patterns": [
+    "quarter ?panels?.{0,15}(rust|rot|bubbl|damage|dent)",
+    "wheel ?(arch|well)s?.{0,15}(rust|rot|bubbl)",
+    "fender(s)?.{0,15}(rust|rot|bubbl)",
+    "ailes? (arri[eè]re )?(rouill)"
+   ]
+  },
+  {
+   "flag": "needs_bodywork",
+   "category": "body",
+   "severity": "medium",
+   "patterns": [
+    "needs? (some )?body ?work",
+    "body ?work (needed|required)",
+    "cosmetic (issues?|damage|work|needs)",
+    "dent(s|ed)",
+    "scratch(es|ed)",
+    "hail damage",
+    "peeling (clear ?coat|paint)",
+    "clear ?coat (peel|fail|fading|coming off)",
+    "faded paint",
+    "paint (is )?(fading|peeling|chipping|bubbling)",
+    "cracked bumper",
+    "bumper (damage|cracked|scuff)",
+    "carrosserie [àa] (refaire|retoucher)",
+    "needs paint",
+    "primer(ed)?",
+    "bondo",
+    "body filler"
+   ]
+  },
+  {
+   "flag": "salvage_title",
+   "category": "title",
+   "severity": "critical",
+   "patterns": [
+    "salvage",
+    "written? ?off",
+    "write ?off",
+    "irreparable",
+    "non[- ]?repairable",
+    "total(ed|led)",
+    "insurance (write|total|claim)",
+    "perte totale",
+    "\\bvga\\b",
+    "r[ée]cup[ée]r[ée]",
+    "branded title",
+    "title (is )?branded"
+   ]
+  },
+  {
+   "flag": "rebuilt_title",
+   "category": "title",
+   "severity": "high",
+   "patterns": [
+    "rebuilt (title|status|branded|vehicle|from salvage)",
+    "rebuild(ed)? title",
+    "reconstruit",
+    "structural inspection",
+    "was (a )?salvage",
+    "previously (a )?salvage",
+    "rebuilt$",
+    "^rebuilt",
+    "\\brebuilt\\b"
+   ]
+  },
+  {
+   "flag": "accident",
+   "category": "history",
+   "severity": "medium",
+   "patterns": [
+    "accident",
+    "collision",
+    "\\bhit\\b (in|from|on) the",
+    "was hit",
+    "rear ?ended",
+    "fender ?bender",
+    "accroch(age|é)",
+    "damage (report|claim)",
+    "carfax (shows|reports).{0,30}(damage|claim|accident)",
+    "\\$?\\d{1,3},?\\d{3} (in )?(damage|claim)"
+   ]
+  },
+  {
+   "flag": "doesnt_run",
+   "category": "mechanical",
+   "severity": "critical",
+   "patterns": [
+    "does ?n[o']t run",
+    "not running",
+    "non[- ]?running",
+    "won'?t start",
+    "wont start",
+    "does ?n[o']t start",
+    "no ?start",
+    "not start(ing)?",
+    "engine (seized|is seized|blown|is blown|knock)",
+    "blown engine",
+    "seized engine",
+    "needs (an? )?engine",
+    "needs? (a )?motor",
+    "ne d[ée]marre (pas|plus)",
+    "ne roule (pas|plus)",
+    "moteur (mort|fini|bris[ée])",
+    "cranks? (but )?(no|won'?t) start",
+    "for parts",
+    "parts (car|only)",
+    "mechanic'?s special",
+    "as[- ]is (only|no safety|not certified)?",
+    "sold as is",
+    "vendu tel quel",
+    "tel quel",
+    "needs? (to be )?towed",
+    "must be towed",
+    "not drivable",
+    "undriv(e)?able",
+    "not road ?worthy",
+    "no safety",
+    "not (safetied|certified|e-?tested)",
+    "will not (pass|be) (safety|certified)"
+   ]
+  },
+  {
+   "flag": "overheating",
+   "category": "mechanical",
+   "severity": "high",
+   "patterns": [
+    "overheat(s|ing|ed)?",
+    "runs? hot",
+    "surchauffe",
+    "temp(erature)? (gauge|light|warning)",
+    "thermostat.{0,20}(stuck|bad|needs|fail)"
+   ]
+  },
+  {
+   "flag": "electrical_issue",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "electrical (issue|problem|gremlin|fault|work)",
+    "wiring (issue|problem|harness)",
+    "battery (drain|dies|issue|problem)",
+    "parasitic draw",
+    "alternator (needs|going|bad|failing|issue)",
+    "starter (needs|going|bad|failing|issue)",
+    "probl[eè]me [ée]lectrique",
+    "\\babs\\b (light|module|issue|fault|sensor)",
+    "airbag light",
+    "\\bsrs\\b light",
+    "dashboard lights?",
+    "(cluster|gauge)s? (not working|dead|issue|intermittent)",
+    "fuse (issue|blows|keeps blowing)"
+   ]
+  },
+  {
+   "flag": "window_issue",
+   "category": "mechanical",
+   "severity": "low",
+   "patterns": [
+    "window (regulator|motor|doesn'?t|does not|won'?t|not working|stuck|issue|is broken|broken)",
+    "windows? (don'?t|do not|won'?t) (work|go|roll)",
+    "sunroof (leak|stuck|doesn'?t|does not|not working|issue|drain)",
+    "moonroof (leak|stuck|issue)",
+    "vitre[s]? (ne fonctionne|brisée)",
+    "power window"
+   ]
+  },
+  {
+   "flag": "suspension_issue",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "suspension (issue|problem|noise|clunk|needs|work|worn)",
+    "(strut|shock|control arm|ball joint|tie rod|bushing|sway bar|end link|wheel bearing|spring)s?.{0,25}(need|needs|worn|bad|clunk|noise|leak|broken|shot|going|replace)",
+    "needs? (front |rear )?(struts?|shocks?|control arms?|ball joints?|tie rods?|bushings?|wheel bearings?)",
+    "clunk(s|ing)?",
+    "knock(s|ing)? (over|on) bumps",
+    "air suspension (fail|issue|leak|problem)",
+    "sagging"
+   ]
+  },
+  {
+   "flag": "brakes",
+   "category": "mechanical",
+   "severity": "low",
+   "patterns": [
+    "needs? (front |rear |new )?(brakes?|rotors?|pads?|calipers?)",
+    "brakes? (need|needs|are|worn|grind|squeal|squeak|pulsat|soft|spongy|issue|problem|light)",
+    "brake (line|lines|hose|master|booster).{0,20}(leak|rust|needs|bad)",
+    "rotors? (are )?(warped|worn|need)",
+    "freins? [àa] (faire|changer|remplacer)",
+    "grinding (noise )?(when|while) brak"
+   ]
+  },
+  {
+   "flag": "clutch",
+   "category": "condition",
+   "severity": "info",
+   "patterns": [
+    "clutch",
+    "embrayage",
+    "flywheel",
+    "throw ?out bearing",
+    "slave cylinder"
+   ]
+  },
+  {
+   "flag": "timing_belt",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "timing belt",
+    "t-?belt",
+    "cam ?belt",
+    "courroie de distribution",
+    "timing belt (due|needs|never|overdue|not done|unknown)"
+   ]
+  },
+  {
+   "flag": "timing_chain",
+   "category": "mechanical",
+   "severity": "high",
+   "patterns": [
+    "timing chain",
+    "chain (guide|tensioner|rattle|noise|stretch)",
+    "cha[iî]ne de distribution",
+    "vanos",
+    "n20 (chain|timing)",
+    "cam ?phaser"
+   ]
+  },
+  {
+   "flag": "turbo",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "turbo(s|charger)?.{0,25}(issue|problem|leak|smoke|whine|fail|failing|going|needs|replaced|new|rebuilt|upgrade|bad|blown|wastegate)",
+    "wastegate",
+    "boost (leak|issue|problem)",
+    "hpfp",
+    "high pressure fuel pump",
+    "injector(s)?.{0,20}(fail|leak|bad|replaced|needs)",
+    "supercharger"
+   ]
+  },
+  {
+   "flag": "modified",
+   "category": "modification",
+   "severity": "info",
+   "patterns": [
+    "modif(ied|ications?|s)\\b",
+    "\\bmods\\b",
+    "aftermarket",
+    "coil ?overs?",
+    "lowering springs?",
+    "lowered",
+    "exhaust (system|upgrade|delete|catback|cat-back|axle-?back|header)",
+    "cat-?back",
+    "downpipe",
+    "test pipe",
+    "intake (system|upgrade)",
+    "cold air intake",
+    "\\bcai\\b",
+    "\\bbov\\b",
+    "blow ?off",
+    "big brake kit",
+    "bbk",
+    "\\bstance\\b",
+    "wheel spacers",
+    "aftermarket (wheels|rims|stereo|radio|head ?unit|suspension|exhaust|intake)",
+    "short shifter",
+    "limited slip",
+    "\\blsd\\b",
+    "roll ?cage",
+    "racing seats?",
+    "body ?kit",
+    "wide ?body",
+    "splitter",
+    "diffuser",
+    "vinyl wrap",
+    "plasti ?dip",
+    "hid|led (headlights|conversion)",
+    "\\bkw v[123]\\b",
+    "bilstein",
+    "eibach",
+    "h&r",
+    "bc racing",
+    "tein",
+    "megan racing",
+    "godspeed",
+    "borla",
+    "magnaflow",
+    "flowmaster",
+    "akrapovic",
+    "injen",
+    "aem\\b",
+    "k&n",
+    "vinyl wrapped",
+    "aftermarket (rims|wing|spoiler)"
+   ]
+  },
+  {
+   "flag": "tuned",
+   "category": "modification",
+   "severity": "low",
+   "patterns": [
+    "stage ?[123]",
+    "\\bcobb\\b",
+    "access ?port",
+    "\\bapr\\b",
+    "unitronic",
+    "\\bjb4\\b",
+    "\\bmhd\\b",
+    "bootmod3",
+    "\\bbm3\\b",
+    "\\becu\\b (tune|flash|remap)",
+    "remap(ped)?",
+    "\\bflash(ed)?\\b (tune|ecu)",
+    "chip(ped)?",
+    "piggy ?back",
+    "\\bwhp\\b",
+    "\\bhp\\b (tune|gains)",
+    "dyno",
+    "e85 tune",
+    "meth(anol)? injection",
+    "\\bnos\\b",
+    "nitrous",
+    "\\btuning\\b",
+    "(?<!sport[- ])(?<!well[- ])(?<!finely[- ])(?<!perfectly[- ])(?<!track[- ])(?<!factory[- ])\\btuned\\b(?! ?up)(?! suspension)(?! exhaust)"
+   ]
+  },
+  {
+   "flag": "winter_driven",
+   "category": "usage",
+   "severity": "low",
+   "patterns": [
+    "winter driven",
+    "driven (in|through|during) (the )?winters?",
+    "daily driven",
+    "daily driver",
+    "\\bdd\\b",
+    "year[- ]round",
+    "all[- ]season",
+    "winter (tires|beater|car)",
+    "conduite? l'hiver",
+    "roul[ée]e? (en|l')hiver",
+    "salt(y|ed)? roads?"
+   ]
+  },
+  {
+   "flag": "stored_indoors",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "stored (indoors|inside|in (a |the )?(heated )?garage)",
+    "garage[- ]kept",
+    "garaged",
+    "heated garage",
+    "never (winter driven|driven in winter|seen (a )?winter|seen salt|seen snow)",
+    "summer (car|driven|only|use)",
+    "no winters?",
+    "not winter driven",
+    "winter stored",
+    "remis[ée]e? l'hiver",
+    "jamais (sorti|conduit) l'hiver",
+    "entrepos[ée]e? (l'hiver|int[ée]rieur)",
+    "car cover",
+    "climate controlled"
+   ]
+  },
+  {
+   "flag": "service_records",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "service records?",
+    "maintenance records?",
+    "all (the )?records",
+    "full (service )?history",
+    "documented",
+    "receipts",
+    "invoices",
+    "dealer (serviced|maintained)",
+    "serviced at",
+    "carnet d'entretien",
+    "factures",
+    "historique d'entretien",
+    "regularly (serviced|maintained)",
+    "well maintained",
+    "meticulously maintained",
+    "maintained (by|at)",
+    "oil change(s|d)? (every|regularly|done|recent)",
+    "records available",
+    "carfax (available|clean|report)"
+   ]
+  },
+  {
+   "flag": "one_owner",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "one owner",
+    "1 owner",
+    "single owner",
+    "1-owner",
+    "one-owner",
+    "original owner",
+    "first owner",
+    "owned (it )?since new",
+    "bought (it )?new",
+    "un seul propri[ée]taire",
+    "premier propri[ée]taire",
+    "seul propri[ée]taire",
+    "second owner",
+    "2nd owner",
+    "two owners"
+   ]
+  },
+  {
+   "flag": "safety_certified",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "safety (certified|included|inspection (done|passed|included))",
+    "certified and e-?tested",
+    "e-?tested",
+    "\\bcertified\\b",
+    "safetied",
+    "will (be )?certif(y|ied)",
+    "comes (with|certified)",
+    "safety (will be )?(done|provided|included)",
+    "passed (safety|inspection)",
+    "inspect(ed|ion) (done|passed|report)",
+    "\\bsaaq\\b",
+    "\\bmvi\\b",
+    "out of province inspection",
+    "\\bopi\\b",
+    "aircare"
+   ]
+  },
+  {
+   "flag": "recent_major_service",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "new (tires|brakes|battery|clutch|water pump|thermostat|radiator|alternator|starter|struts|shocks|timing (belt|chain)|spark plugs|coils|exhaust|muffler|windshield)",
+    "recently (replaced|done|serviced|installed|changed|rebuilt)",
+    "just (replaced|done|had|installed|serviced|changed)",
+    "(replaced|installed|done|changed) (last|this) (week|month|year|spring|summer|fall|winter)",
+    "(within|in) the last (\\d+ )?(k|km|000|months?|year)",
+    "\\bnew\\b.{0,20}\\b(installed|replaced)\\b",
+    "engine (rebuilt|rebuild|replaced|swap(ped)?)",
+    "transmission (rebuilt|replaced|rebuild|serviced|fluid)",
+    "walnut blast",
+    "carbon clean(ed|ing)",
+    "oil (pan|filter housing) gasket (replaced|done|new)",
+    "valve cover gasket (replaced|done|new)",
+    "neufs?\\b",
+    "r[ée]cemment (remplac|chang|refait)",
+    "chang[ée]s? r[ée]cemment"
+   ]
+  },
+  {
+   "flag": "negotiable_or_urgent",
+   "category": "condition",
+   "severity": "info",
+   "patterns": [
+    "\\bobo\\b",
+    "or best offer",
+    "best offer",
+    "\\bono\\b",
+    "negotiable",
+    "n[ée]gociable",
+    "must (go|sell)",
+    "need(s)? (gone|to go|it gone)",
+    "quick sale",
+    "priced to sell",
+    "motivated",
+    "reduced",
+    "price drop",
+    "make (me )?an offer",
+    "open to offers",
+    "serious (offers|inquiries) only",
+    "cash only",
+    "firm (price)?",
+    "no low ?ball",
+    "no trades?"
+   ]
+  },
+  {
+   "flag": "high_mileage_disclosed",
+   "category": "condition",
+   "severity": "low",
+   "patterns": [
+    "high (km|kms|mileage|kilomet)",
+    "highway (km|kms|miles|driven)",
+    "mostly highway",
+    "commuter"
+   ]
+  },
+  {
+   "flag": "engine_swap",
+   "category": "modification",
+   "severity": "medium",
+   "patterns": [
+    "engine swap",
+    "swapped (engine|motor)",
+    "swap(ped)?",
+    "\\bls[1-9x]\\b",
+    "\\bk[- ]?swap",
+    "\\bjdm\\b (motor|engine|swap)",
+    "conversion",
+    "converted to"
+   ]
+  },
+  {
+   "flag": "airbag_or_srs",
+   "category": "mechanical",
+   "severity": "medium",
+   "patterns": [
+    "airbag(s)? (light|deployed|missing|removed|issue|warning)",
+    "\\bsrs\\b",
+    "seat ?belt (light|issue|not working|stuck)"
+   ]
+  },
+  {
+   "flag": "ac_not_working",
+   "category": "mechanical",
+   "severity": "low",
+   "patterns": [
+    "a/?c (doesn'?t|does not|not|isn'?t|is not|needs|no longer|stopped) (work|blow|cold)",
+    "no a/?c",
+    "a/?c (needs|is) (recharge|charge|repair)",
+    "air ?conditioning (doesn'?t|does not|not|isn'?t) (work|blow)",
+    "climatisation (ne fonctionne|brisée)",
+    "compressor (is )?(bad|seized|noisy|needs)",
+    "ac (compressor|leak|issue|problem)"
+   ]
+  },
+  {
+   "flag": "exhaust_issue",
+   "category": "mechanical",
+   "severity": "low",
+   "patterns": [
+    "exhaust (leak|issue|problem|rust|rusted|hole|loud|noise)",
+    "muffler (leak|rusted|needs|hole|loud)",
+    "cat(alytic)? ?converter (stolen|missing|needs|bad|removed|code)",
+    "flex ?pipe",
+    "resonator (delete|removed|leak)",
+    "loud exhaust",
+    "\\bcat\\b (delete|missing|stolen)"
+   ]
+  },
+  {
+   "flag": "tires_needed",
+   "category": "condition",
+   "severity": "low",
+   "patterns": [
+    "needs? (new )?tires",
+    "tires? (are )?(worn|bald|need|old|dry ?rot|cracked)",
+    "pneus? [àa] (changer|remplacer|faire)",
+    "no (winter|summer) tires"
+   ]
+  },
+  {
+   "flag": "interior_issues",
+   "category": "condition",
+   "severity": "low",
+   "patterns": [
+    "(seat|seats|leather|upholstery|headliner|dash|dashboard|carpet|door ?panel)s?.{0,25}\\b(torn|tear|rip|ripped|crack|cracked|worn|wear|stain|stained|sagging|faded|peeling)\\b",
+    "headliner (sag|falling|drooping)",
+    "cigarette burn",
+    "(?<!non[- ])smok(er|ed in)",
+    "(bad |musty |mold |mildew |smoke |cigarette )smell",
+    "odou?r",
+    "pet (hair|(bad |musty |mold |mildew |smoke |cigarette )smell)",
+    "int[ée]rieur (us[ée]|d[ée]chir|tach)"
+   ]
+  },
+  {
+   "flag": "mileage_uncertain",
+   "category": "history",
+   "severity": "medium",
+   "patterns": [
+    "odometer (broken|not working|stopped|replaced|reads|says|shows|discrepancy|inaccurate|unknown|rolled|is off|doesn'?t work)",
+    "true mileage unknown",
+    "\\btmu\\b",
+    "mileage (unknown|not actual|not accurate|is (an )?estimate|approximate)",
+    "km (unknown|not actual|approx)",
+    "cluster (was )?(replaced|swapped)",
+    "kilom[ée]trage (inconnu|non garanti|approximatif)"
+   ]
+  },
+  {
+   "flag": "us_import_or_out_of_province",
+   "category": "history",
+   "severity": "info",
+   "patterns": [
+    "us (import|vehicle|car|spec)",
+    "imported from",
+    "out of province",
+    "\\bopi\\b",
+    "riv (inspection|paperwork|form)",
+    "us title",
+    "miles (not km|on the odometer|per hour)",
+    "\\bmph\\b",
+    "from (the )?(usa|us|states|united states|alberta|quebec|ontario|bc|british columbia|manitoba)"
+   ]
+  },
+  {
+   "flag": "lien_or_finance_note",
+   "category": "history",
+   "severity": "info",
+   "patterns": [
+    "\\blien\\b",
+    "lien ?free",
+    "no liens?",
+    "financ(e|ing) (available|is available|payoff|payout)",
+    "take over payments",
+    "lease (takeover|transfer|buyout)"
+   ]
+  },
+  {
+   "flag": "project_car_self_described",
+   "category": "condition",
+   "severity": "info",
+   "patterns": [
+    "project car",
+    "project (vehicle|for someone|needs)",
+    "needs (some )?(work|tlc|love|attention|repairs?)",
+    "\\btlc\\b",
+    "mechanic'?s special",
+    "handyman special",
+    "for (the )?(right person|someone (handy|mechanically))",
+    "fixer[- ]?upper",
+    "restoration (project|candidate)",
+    "needs restor",
+    "projet",
+    "[àa] r[ée]parer",
+    "besoin (de )?(travaux|r[ée]parations?|amour)",
+    "not (perfect|mint|show ?room)",
+    "drives? (great|fine|well|good) but",
+    "sold as[- ]is",
+    "as[- ]is,? (where is|no warranty|no safety)"
+   ]
+  },
+  {
+   "flag": "track_or_racing_use",
+   "category": "usage",
+   "severity": "medium",
+   "patterns": [
+    "track (car|day|days|use|used|driven|prepped|ready|toy)",
+    "\\bhpde\\b",
+    "autocross",
+    "auto-x",
+    "drift(ed|ing|car|missile)?",
+    "raced",
+    "racing",
+    "time attack",
+    "lapping",
+    "\\bdrag\\b (car|raced|racing|strip)",
+    "1/4 mile",
+    "launch(ed|es)? hard"
+   ]
+  },
+  {
+   "flag": "theft_recovery_or_vandalism",
+   "category": "history",
+   "severity": "high",
+   "patterns": [
+    "theft recover",
+    "stolen (and )?recovered",
+    "recovered theft",
+    "vandali[sz](ed|m)",
+    "broken into",
+    "ignition (damaged|punched|replaced)"
+   ]
+  },
+  {
+   "flag": "flood_or_water",
+   "category": "history",
+   "severity": "critical",
+   "patterns": [
+    "flood(ed)?",
+    "water damage",
+    "hydro ?lock",
+    "submerged",
+    "inond",
+    "d[ée]g[âa]ts? d'eau",
+    "moisture (in|inside)",
+    "wet (carpet|floor)",
+    "water (in|leak(s|ing)? (in|into)) (the )?(cabin|trunk|footwell|interior)"
+   ]
+  },
+  {
+   "flag": "manual_transmission_mentioned",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "\\b[56][- ]?speed( manual)?\\b",
+    "\\bmanual\\b",
+    "\\bstick( shift)?\\b",
+    "standard (transmission|shift)",
+    "\\bmt\\b",
+    "manuelle",
+    "trois p[ée]dales",
+    "three pedals",
+    "row your own"
+   ]
+  },
+  {
+   "flag": "rare_or_desirable_claim",
+   "category": "positive",
+   "severity": "info",
+   "patterns": [
+    "\\brare\\b",
+    "hard to find",
+    "sought[- ]after",
+    "collectors?",
+    "collectible",
+    "enthusiast",
+    "one of \\d+",
+    "limited (edition|production|run)",
+    "special edition",
+    "numbered",
+    "\\bhtf\\b",
+    "unicorn",
+    "last of the",
+    "future classic",
+    "appreciat(ing|e in value)"
+   ]
+  }
+ ]
+}

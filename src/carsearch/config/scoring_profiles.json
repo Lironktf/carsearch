@@ -1,0 +1,104 @@
+{
+  "_doc": "Scoring profiles: component weights (0-3), optional budget, hard caps applied when major negatives are detected, and preference bonuses. Users can pass a custom profile dict with the same shape (MCP `profile` argument) — unspecified fields fall back to `default`.",
+  "profiles": {
+    "default": {
+      "description": "Balanced project-car profile: enthusiast value, DIY-ability, parts and price matter most; rust and title problems are major negatives.",
+      "budget_cad": null,
+      "weights": {
+        "price_value": 2.0,
+        "reliability": 1.5,
+        "diy_friendliness": 1.5,
+        "parts_availability": 1.5,
+        "aftermarket_support": 1.0,
+        "rust_risk": 1.5,
+        "powertrain_risk": 1.5,
+        "maintenance_risk": 1.0,
+        "mileage": 1.0,
+        "seller_quality": 0.75,
+        "modification_potential": 0.75,
+        "rarity_desirability": 1.0,
+        "listing_quality": 0.5
+      },
+      "caps": {
+        "frame_rust": 30,
+        "salvage_title": 35,
+        "flood_or_water": 25,
+        "doesnt_run": 50,
+        "rebuilt_title": 55,
+        "head_gasket": 60,
+        "transmission_issue": 60,
+        "mileage_uncertain": 65,
+        "theft_recovery_or_vandalism": 60,
+        "over_budget": 45
+      },
+      "bonuses": {"manual": 0.5, "enthusiast_model": 0.5, "private_seller": 0.25, "stored_indoors": 0.25, "service_records": 0.25, "one_owner": 0.25},
+      "penalties": {"cvt": 0.5, "high_mileage_over_300k": 0.5, "dealer_as_is": 0.25}
+    },
+    "project_car_enthusiast": {
+      "description": "From the brief: budget 7000 CAD; likes interesting/enthusiast cars, good aftermarket support, DIY repairability; does not prioritize fuel economy or perfect cosmetics; major negatives: structural rust, impossible-to-source parts, serious frame damage.",
+      "budget_cad": 7000,
+      "weights": {
+        "price_value": 1.5,
+        "reliability": 1.0,
+        "diy_friendliness": 2.0,
+        "parts_availability": 2.0,
+        "aftermarket_support": 2.0,
+        "rust_risk": 2.0,
+        "powertrain_risk": 1.5,
+        "maintenance_risk": 0.75,
+        "mileage": 0.75,
+        "seller_quality": 0.5,
+        "modification_potential": 1.5,
+        "rarity_desirability": 1.5,
+        "listing_quality": 0.25
+      },
+      "caps": {"frame_rust": 20, "salvage_title": 40, "flood_or_water": 20, "doesnt_run": 60, "rebuilt_title": 60, "mileage_uncertain": 65, "over_budget": 40, "parts_unobtainable": 35},
+      "bonuses": {"manual": 1.0, "enthusiast_model": 1.0, "private_seller": 0.25, "stored_indoors": 0.25, "service_records": 0.25},
+      "penalties": {"cvt": 1.0, "needs_bodywork": 0.0}
+    },
+    "reliable_daily": {
+      "description": "Dependable transport: reliability, maintenance cost, mileage and seller quality dominate; enthusiast factors matter little.",
+      "budget_cad": null,
+      "weights": {
+        "price_value": 1.5,
+        "reliability": 3.0,
+        "diy_friendliness": 0.75,
+        "parts_availability": 1.5,
+        "aftermarket_support": 0.0,
+        "rust_risk": 2.0,
+        "powertrain_risk": 2.5,
+        "maintenance_risk": 2.0,
+        "mileage": 1.5,
+        "seller_quality": 1.0,
+        "modification_potential": 0.0,
+        "rarity_desirability": 0.0,
+        "listing_quality": 0.5
+      },
+      "caps": {"frame_rust": 20, "salvage_title": 20, "rebuilt_title": 40, "flood_or_water": 10, "doesnt_run": 15, "head_gasket": 35, "transmission_issue": 30, "check_engine_light": 55, "mileage_uncertain": 45, "over_budget": 45},
+      "bonuses": {"service_records": 0.5, "one_owner": 0.5, "safety_certified": 0.5, "stored_indoors": 0.25},
+      "penalties": {"modified": 0.75, "tuned": 1.0, "track_or_racing_use": 1.0, "cvt": 0.25}
+    },
+    "flip_or_resale": {
+      "description": "Buy-below-market emphasis: price value, desirability and listing quality (under-marketed cars) matter most.",
+      "budget_cad": null,
+      "weights": {
+        "price_value": 3.0,
+        "reliability": 1.0,
+        "diy_friendliness": 1.0,
+        "parts_availability": 1.0,
+        "aftermarket_support": 0.5,
+        "rust_risk": 1.5,
+        "powertrain_risk": 1.5,
+        "maintenance_risk": 0.5,
+        "mileage": 1.0,
+        "seller_quality": 0.5,
+        "modification_potential": 0.25,
+        "rarity_desirability": 2.0,
+        "listing_quality": -0.5
+      },
+      "caps": {"frame_rust": 25, "salvage_title": 30, "flood_or_water": 15, "doesnt_run": 55, "rebuilt_title": 45, "mileage_uncertain": 50, "over_budget": 45},
+      "bonuses": {"manual": 0.5, "private_seller": 0.5, "enthusiast_model": 0.5},
+      "penalties": {"tuned": 0.5, "track_or_racing_use": 0.5}
+    }
+  }
+}
