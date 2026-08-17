@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "carsearch": {
-      "command": "/home/ubuntu/personal/autotrader/.venv/bin/carsearch",
+      "command": ".venv/bin/carsearch",
       "args": ["serve-mcp"]
     }
   }
