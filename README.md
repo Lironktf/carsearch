@@ -156,13 +156,5 @@ pytest -q          # 42 tests: normalization, parser fixtures, ingest/price hist
 ```
 No test touches the network (real payload fixtures + a fake provider).
 
-## Known limitations
 
-* **Providers**: only AutoTrader.ca collects. CarGurus (DataDome), Kijiji (edge 403 / kijijiautos.ca gone) and Facebook (login) are interfaces with live health probes; no anti-bot or login circumvention is attempted (see `docs/providers.md`).
-* **Asking prices, not sale prices.** Disappearance ≠ sold; we record `not_observed`/`removed`.
-* **Coverage** depends on what you crawl (200-page cap per query; split by bands). "Appeared in the last N days" uses the marketplace creation date when known (detail page) else our first observation.
-* **Coordinates**: exact for listings with detail pages; otherwise city-level (seed table / learned centroids / marketplace resolver). Distance filters skip listings without coordinates.
-* **Scoring, flags and deal scores are heuristics** with stated evidence and configurable rules (`src/carsearch/config/*.json`); they are inputs to reasoning, not verdicts. Regex flags can misfire on unusual phrasing (evidence is always returned).
-* **Comparables** use progressive relaxation; small samples are flagged (`warnings`, `confidence`).
-* **Image analysis** ships hashing/caching and a pluggable vision hook (Anthropic backend included, off by default); no vision model runs unless configured.
 * SQLite is fine for hundreds of thousands of listings; switch to PostgreSQL for concurrent writers.
